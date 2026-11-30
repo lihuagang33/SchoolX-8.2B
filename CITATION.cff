@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "如果使用本模型或数据，请按以下格式引用。"
+title: "SchoolX-8.2B: 面向校园场景的中文多模态垂域大模型"
+abstract: >-
+  基于 Qwen3-VL-8B-Instruct 的 LoRA 微调模型，面向高校新生问答场景，
+  支持纯文本与图像理解，可在 8GB 消费级显卡上离线运行。
+type: software
+authors:
+  - name: "SchoolX Project"
+version: 1.0.0
+date-released: "2026-11-30"
+license: Apache-2.0
+repository-code: "https://github.com/lihuagang33/SchoolX-8.2B"
+keywords:
+  - large language model
+  - vision language model
+  - LoRA
+  - campus
+  - Chinese
+  - Qwen3-VL

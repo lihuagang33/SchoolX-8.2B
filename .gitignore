@@ -1,0 +1,42 @@
+# ===== 模型权重与二进制 =====
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.tar
+*.tar.part-*
+*.zip
+*.7z
+
+# ===== 环境与密钥 =====
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ===== 运行产物 =====
+logs/
+runs/
+outputs/
+eval/results/*.json
+!eval/results/.gitkeep
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

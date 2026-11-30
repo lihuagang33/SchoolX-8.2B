@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-docx requests
+
+      - name: 语法检查
+        run: python -m compileall -q scripts examples eval
+
+      - name: 数据转换冒烟测试
+        run: |
+          python scripts/prepare_data.py \
+            --data-dir data/raw \
+            --output /tmp/processed \
+            --split-per-school --stats
+          test -f /tmp/processed/stats.json
+
+      - name: 校验样例数量
+        run: |
+          python - <<'PY'
+          import json
+          s = json.load(open("/tmp/processed/stats.json", encoding="utf-8"))
+          assert s["documents"] == 3, s
+          assert s["unique_pairs"] >= 400, s
+          print("OK", s["unique_pairs"], "samples")
+          PY
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 禁止提交密钥文件
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|\.pem$|\.key$'; then
+            echo "::error::发现了疑似密钥文件"; exit 1
+          fi
+          echo "OK"

@@ -1,0 +1,40 @@
+SchoolX-8.2B
+Copyright 2026 SchoolX Project
+
+本产品（代码与模型权重）以 Apache License 2.0 发布。
+
+------------------------------------------------------------
+第三方组件与模型声明
+------------------------------------------------------------
+
+1. Qwen3-VL-8B-Instruct
+   - 来源: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct
+   - 许可证: Apache-2.0
+   - 说明: 本模型为其 LoRA 微调衍生版本，保留原版权声明。
+
+2. ms-swift
+   - 来源: https://github.com/modelscope/ms-swift
+   - 许可证: Apache-2.0
+   - 说明: 训练与权重合并所用框架。
+
+3. llama.cpp
+   - 来源: https://github.com/ggml-org/llama.cpp
+   - 许可证: MIT
+   - 说明: GGUF 转换与量化工具。
+
+4. Ollama
+   - 来源: https://github.com/ollama/ollama
+   - 许可证: MIT
+   - 说明: 端侧模型分发与推理运行时。
+
+5. Transformers / PyTorch
+   - 许可证: Apache-2.0 / BSD-3-Clause
+   - 说明: 推理示例依赖。
+
+------------------------------------------------------------
+数据集声明
+------------------------------------------------------------
+
+本仓库 data/ 目录下的 3 份高校问答文档，著作权归各自学校所有，
+仅以研究与技术演示目的提供，不适用 Apache-2.0 许可。
+详见 DATASET_CARD.md。

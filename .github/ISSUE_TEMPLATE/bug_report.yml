@@ -1,0 +1,47 @@
+name: Bug 报告
+description: 报告脚本、部署或文档问题
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索是否已有同类 Issue。安全相关问题请勿公开提交，见 SECURITY.md。
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 清晰描述发生了什么、期望发生什么
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 执行 `python scripts/prepare_data.py ...`
+        2. 看到报错 ...
+    validations:
+      required: true
+  - type: dropdown
+    id: env
+    attributes:
+      label: 运行环境
+      options:
+        - Ollama
+        - llama.cpp
+        - Transformers
+        - 数据转换脚本
+        - 训练 (ms-swift / NPU)
+        - 文档
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      placeholder: "v1.0.0 / commit sha / ollama 版本 / llama.cpp build"
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志
+      render: shell

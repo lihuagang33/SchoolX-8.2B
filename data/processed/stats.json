@@ -1,0 +1,12 @@
+{
+  "documents": 3,
+  "raw_pairs": 435,
+  "unique_pairs": 435,
+  "seed": 42,
+  "per_school": {
+    "中山大学": 183,
+    "西北政法大学": 71,
+    "西安交通大学": 181
+  },
+  "answer_len_avg": 101.0
+}

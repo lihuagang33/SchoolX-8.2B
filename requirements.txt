@@ -1,0 +1,8 @@
+# 推理与数据处理依赖（训练依赖见 docs/02-training.md）
+python-docx>=1.1.0
+transformers>=4.57.0
+torch>=2.5.0
+accelerate>=1.0.0
+pillow>=10.0.0
+requests>=2.32.0
+openai>=1.50.0
