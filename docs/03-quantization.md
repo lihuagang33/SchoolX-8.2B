@@ -47,7 +47,7 @@ ls model-*-of-00004.safetensors | wc -l
 python -c "import json;d=json.load(open('model.safetensors.index.json'));print(len(d['weight_map']))"
 ```
 
-> ⚠️ 我们踩过的坑：某次复制中断，分片 3 只有 2.87 GB（应为 4.58 GB）、分片 4 缺失。
+> 注意：我们踩过的坑：某次复制中断，分片 3 只有 2.87 GB（应为 4.58 GB）、分片 4 缺失。
 > **合并后务必核对文件大小**，否则转 GGUF 时会报 tensor 缺失。
 
 ## 2. 转 GGUF

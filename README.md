@@ -89,7 +89,7 @@ ollama run 15594690433/schoolx-8.2b
 >>> 新生报到需要带哪些材料？
 ```
 
-> ⚠️ **Ollama 版本为纯文本模型**。Ollama 目前不支持「主模型 + 独立 mmproj」的形式
+> 注意：**Ollama 版本为纯文本模型**。Ollama 目前不支持「主模型 + 独立 mmproj」的形式
 > （双 `FROM` 会让 `ollama create` 无限挂起，见 [ollama#17491](https://github.com/ollama/ollama/issues/17491)），
 > 因此视觉投影无法随 Ollama 模型分发。**需要图片理解请用下面的 llama.cpp 方式。**
 
@@ -267,7 +267,8 @@ SchoolX-8.2B/
 
 - **代码**：Apache License 2.0，见 [`LICENSE`](LICENSE)。
 - **模型权重**：Apache License 2.0（继承自 Qwen3-VL-8B-Instruct）。
-- **示例数据**：仅用于学术研究与技术演示，版权归各高校所有，详见 [`DATASET_CARD.md`](DATASET_CARD.md#版权与使用限制)。
+- **示例数据**：由 SchoolX 团队整理并人工校准，随仓库以 Apache-2.0 发布；
+  事实信息来自各校公开渠道，引用请注明来源。详见 [`DATASET_CARD.md`](DATASET_CARD.md#7-版权与使用限制)。
 
 使用本模型即表示你同意遵守上述许可证及 [`NOTICE`](NOTICE) 中的第三方声明。
 
