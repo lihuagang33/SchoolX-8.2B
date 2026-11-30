@@ -165,7 +165,7 @@
 | 产物 | 文件 | 体积 | 用途 | 分发渠道 |
 |---|---|---|---|---|
 | 16-bit 合并权重 | `schoolx-8.2b-merged-16bit.tar.part-01..09` | 16.35 GB | 二次微调 / 精度基线 | GitHub Release（9 卷） |
-| GGUF f16 | `schoolx-8.2b-f16.gguf` | 15.26 GB | 无损推理 | Ollama Registry（tag `f16`） |
+| GGUF f16 | `schoolx-8.2b-f16.gguf` | 15.26 GB | 无损推理 | 尚未发布（计划第二批推 Ollama Registry） |
 | GGUF Q4_K_M | `schoolx-8.2b-Q4_K_M.gguf` | 4.68 GB | 8GB 显卡主力推理 | Ollama Registry（tag `q4_K_M`） |
 | GGUF mmproj | `schoolx-8.2b-mmproj.gguf` | 1.08 GB | 视觉能力必需 | GitHub Release |
 
