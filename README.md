@@ -35,7 +35,7 @@
 并经 **llama.cpp** 量化为多种 GGUF 格式，可直接在单张 8GB 显卡的消费级台式机上离线运行。
 
 模型擅长回答：新生报到、宿舍管理、选课教务、奖助学金、校园生活、院系专业等高校常见问题，
-支持 **纯文本问答** 与 **图片理解**（需配套 mmproj 视觉投影文件）。
+支持 **纯文本问答**；配合 mmproj 视觉投影文件（llama.cpp 路径）还可进行**图片理解**。
 
 本仓库是模型的**完整开源发布件**，包含：
 
@@ -83,15 +83,15 @@
 ### 3.1 Ollama（推荐，最简单）
 
 ```bash
-# 拉取并运行 Q4_K_M 量化版（含视觉投影，约 5.7 GB）
+# 拉取并运行 Q4_K_M 量化版（约 5.0 GB）
 ollama run 15594690433/schoolx-8.2b
 
-# 纯文本对话
 >>> 新生报到需要带哪些材料？
-
-# 图片理解（Ollama CLI 中直接拖入图片路径）
->>> ./campus_map.jpg 这是哪个校区的地图？
 ```
+
+> ⚠️ **Ollama 版本为纯文本模型**。Ollama 目前不支持「主模型 + 独立 mmproj」的形式
+> （双 `FROM` 会让 `ollama create` 无限挂起，见 [ollama#17491](https://github.com/ollama/ollama/issues/17491)），
+> 因此视觉投影无法随 Ollama 模型分发。**需要图片理解请用下面的 llama.cpp 方式。**
 
 通过 HTTP API 调用：
 
@@ -196,9 +196,9 @@ SchoolX-8.2B/
 
 | 学校 | 省份 | 原始文件 | 转换后样本 |
 |---|---|---|---|
-| 中山大学 | 广东 | `data/raw/G1_中山大学_新生问答合集.docx` | `data/processed/zhongshan.jsonl` |
-| 西安交通大学 | 陕西 | `data/raw/2702西安交通大学新生问答合集.docx` | `data/processed/xjtu.jsonl` |
-| 西北政法大学 | 陕西 | `data/raw/2722西北政法大学问答合集.docx` | `data/processed/nwupl.jsonl` |
+| 中山大学 | 广东 | `data/raw/G1_中山大学_新生问答合集.docx` | `data/processed/中山大学.jsonl`（183 条） |
+| 西安交通大学 | 陕西 | `data/raw/2702西安交通大学新生问答合集.docx` | `data/processed/西安交通大学.jsonl`（181 条） |
+| 西北政法大学 | 陕西 | `data/raw/2722西北政法大学问答合集.docx` | `data/processed/西北政法大学.jsonl`（71 条） |
 
 数据格式为 ms-swift 兼容的 `messages` 多轮格式：
 

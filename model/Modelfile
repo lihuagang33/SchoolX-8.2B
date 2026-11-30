@@ -1,16 +1,18 @@
 # ============================================================
 # SchoolX-8.2B — Ollama Modelfile
 #
-# 使用前请将两个 GGUF 放到 model/gguf/ 目录：
+# ⚠️ 重要：Ollama 不支持「模型 GGUF + 独立 mmproj」的双 FROM 写法。
+#    双 FROM 会导致 `ollama create` 无限挂起（ollama/ollama#17491）。
+#    因此本 Modelfile 只包含文本模型；视觉能力请用 llama.cpp（见文末）。
+#
+# 使用前请将主模型 GGUF 放到 model/gguf/ 目录：
 #   - schoolx-8.2b-Q4_K_M.gguf   (4.68 GB)
-#   - schoolx-8.2b-mmproj.gguf   (1.08 GB)
 #
 # 构建：ollama create schoolx-8.2b -f model/Modelfile
 # 运行：ollama run schoolx-8.2b
 # ============================================================
 
 FROM ./gguf/schoolx-8.2b-Q4_K_M.gguf
-FROM ./gguf/schoolx-8.2b-mmproj.gguf
 
 # 上下文：校园问答场景 2048 足够；显存允许可调至 4096
 PARAMETER num_ctx 2048
@@ -29,3 +31,14 @@ SYSTEM """你是一名专业、热情的校园迎新智能助手，请依据学�
 2. 只回答与校园生活、学习、报到相关的问题；
 3. 不确定的信息请明确说明，不要编造；
 4. 涉及政策、时间、地点等关键信息时，提示以学校官方通知为准。"""
+
+# ============================================================
+# 需要视觉能力？不要用 Ollama，改用 llama.cpp：
+#
+#   llama-server \
+#     -m schoolx-8.2b-Q4_K_M.gguf \
+#     --mmproj schoolx-8.2b-mmproj.gguf \
+#     --host 0.0.0.0 --port 8080 -c 2048 -ngl 99 --jinja
+#
+# mmproj 文件在 GitHub Release 的 v1.0.0 资产中提供。
+# ============================================================

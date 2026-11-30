@@ -167,9 +167,12 @@
 | 16-bit 合并权重 | `schoolx-8.2b-merged-16bit.tar.part-01..09` | 16.35 GB | 二次微调 / 精度基线 | GitHub Release（9 卷） |
 | GGUF f16 | `schoolx-8.2b-f16.gguf` | 15.26 GB | 无损推理 | Ollama Registry（tag `f16`） |
 | GGUF Q4_K_M | `schoolx-8.2b-Q4_K_M.gguf` | 4.68 GB | 8GB 显卡主力推理 | Ollama Registry（tag `q4_K_M`） |
-| GGUF mmproj | `schoolx-8.2b-mmproj.gguf` | 1.08 GB | 视觉能力必需 | Ollama Registry（随主模型） |
+| GGUF mmproj | `schoolx-8.2b-mmproj.gguf` | 1.08 GB | 视觉能力必需 | GitHub Release |
 
-> 所有分卷均提供 SHA256 校验值，见 Release 页面的 `SHA256SUMS`。
+> **视觉能力说明**：Ollama 不支持「主模型 + 独立 mmproj」的组合，双 `FROM` 会导致
+> `ollama create` 挂起（[ollama#17491](https://github.com/ollama/ollama/issues/17491)）。
+> 因此 Ollama 分发的模型**仅支持文本**；图片理解请使用 llama.cpp 并显式传入
+> `--mmproj schoolx-8.2b-mmproj.gguf`。
 
 ---
 

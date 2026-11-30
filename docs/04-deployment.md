@@ -16,10 +16,14 @@ curl -fsSL https://ollama.com/install.sh | sh
 ### 1.2 拉取并运行
 
 ```bash
-ollama run 15594690433/schoolx-8.2b            # Q4_K_M + mmproj
-ollama run 15594690433/schoolx-8.2b:q4_K_M     # 显式指定量化档
+ollama run 15594690433/schoolx-8.2b            # Q4_K_M（默认 tag）
+ollama run 15594690433/schoolx-8.2b:q4_k_m     # 显式指定量化档
 ollama run 15594690433/schoolx-8.2b:f16        # 无损版（需 ≥16GB 显存）
 ```
+
+> ⚠️ **Ollama 版本仅支持文本。** Ollama 不接受「主模型 GGUF + 独立 mmproj」的写法：
+> 双 `FROM` 会让 `ollama create` 无限挂起（[ollama#17491](https://github.com/ollama/ollama/issues/17491)），
+> 且即使导入成功也不会获得 `vision` 能力。需要识图请走 [第 2 节 llama.cpp](#2-llamacpp完全可控)。
 
 ### 1.3 自定义模型（本地 GGUF）
 
