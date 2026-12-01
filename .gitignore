@@ -40,3 +40,6 @@ eval/results/*.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# LoRA adapter 权重走 Release 分发，不入 git
+adapters/**/*.safetensors
