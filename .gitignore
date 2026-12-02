@@ -43,3 +43,7 @@ desktop.ini
 
 # LoRA adapter 权重走 Release 分发，不入 git
 adapters/**/*.safetensors
+
+# 保留基准评测原始结果（可复核）
+!eval/results/base_qwen3vl.json
+!eval/results/schoolx_v1.json
