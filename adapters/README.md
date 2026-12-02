@@ -2,11 +2,19 @@
 
 第二轮微调的 LoRA 适配器权重。**这是增量权重，不是完整模型**，必须与原始基座合并后才能使用。
 
+## 发布状态
+
+| 产物 | 状态 |
+|---|---|
+| adapter 权重（85.5 MB） | 已发布：[Release v2.0.0](https://github.com/lihuagang33/SchoolX-8.2B/releases/tag/v2.0.0) |
+| Q4_K_M GGUF | 已发布：`ollama run 15594690433/schoolx-8.2b-v2` |
+| 16-bit 合并权重（16.34 GB） | **不随仓库分发**，用 `scripts/merge_adapter_streaming.py` 本地生成（实测 18 分钟） |
+
 ## 内容
 
 | 文件 | 说明 | 位置 |
 |---|---|---|
-| `adapter_model.safetensors` | 85.5 MB，LoRA 增量权重 | [Release 资产](https://github.com/lihuagang33/SchoolX-8.2B/releases/tag/v1.0.0)（不入 git） |
+| `adapter_model.safetensors` | 85.5 MB，LoRA 增量权重 | [Release v2.0.0](https://github.com/lihuagang33/SchoolX-8.2B/releases/tag/v2.0.0)（不入 git） |
 | `adapter_config.json` | LoRA 结构（r=8, α=32, dropout=0.05, all-linear） | 本目录 |
 | `args.json` | 训练超参快照（ms-swift / Transformers Trainer 自动生成） | 本目录 |
 | `trainer_state.json` | 训练曲线原始记录（loss、lr、grad_norm 逐步） | 本目录 |

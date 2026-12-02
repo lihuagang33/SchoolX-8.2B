@@ -126,12 +126,22 @@ processor = AutoProcessor.from_pretrained("./qwen3vl-8b-merged-16bit")
 
 | 版本 | 内容 | 状态 |
 |---|---|---|
-| **v1（主发布）** | LoRA 微调后合并的完整 16-bit 权重 + GGUF（f16 / Q4_K_M / mmproj） | 已发布：Ollama + Release v1.0.0 |
-| **v2（第二轮微调）** | LoRA adapter（85.5 MB），基座为 v1 合并模型 | 已发布 adapter：Release v2.0.0；完整权重待合并 |
+| **v1（主发布）** | LoRA 微调后合并的完整 16-bit 权重 + GGUF（Q4_K_M / mmproj） | 已发布：Ollama `schoolx-8.2b`、Release v1.0.0（16-bit 9 分卷 + mmproj） |
+| **v2（第二轮微调）** | LoRA adapter（85.5 MB）→ 与 v1 合并后的 Q4_K_M | 已发布：Ollama `schoolx-8.2b-v2`、Release v2.0.0（adapter） |
 
-v2 adapter 的合并方式：
+> v1 的 f16 GGUF（15.26 GB）**不对外发布**——8 GB 显卡跑不动，且体积会显著拖慢分发。
+> v2 的 16-bit 合并权重同样不随仓库分发，可用下面的脚本自行生成（实测 18 分钟）。
+
+v2 合并方式（两种任选）：
 
 ```bash
+# 低内存流式合并（峰值约 10 GB，推荐）
+python scripts/merge_adapter_streaming.py \
+  --base /path/to/qwen3vl-8b-merged-16bit \
+  --adapter adapters/schoolx-8.2b-v2 \
+  --output /path/to/schoolx-8.2b-v2-merged
+
+# 常规合并（需约 32 GB 内存）
 python scripts/merge_adapter.py \
   --base /path/to/qwen3vl-8b-merged-16bit \
   --adapter adapters/schoolx-8.2b-v2 \

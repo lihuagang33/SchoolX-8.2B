@@ -1,0 +1,28 @@
+# ============================================================
+# SchoolX-8.2B-v2 — Ollama Modelfile（第二轮微调）
+#
+# 由 v2 合并权重经 llama.cpp 转 f16、再量化为 Q4_K_M 得到。
+# 构建：ollama create schoolx-8.2b-v2 -f model/Modelfile.v2
+# 运行：ollama run schoolx-8.2b-v2
+#
+# 注意：Ollama 不支持独立 mmproj，本版本仅支持文本。
+# 需要视觉能力请用 llama.cpp + v1 的 mmproj。
+# ============================================================
+
+FROM ./gguf/schoolx-8.2b-v2-Q4_K_M.gguf
+
+PARAMETER num_ctx 2048
+PARAMETER num_gpu 99
+PARAMETER num_batch 256
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.05
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+
+SYSTEM """你是一名专业、热情的校园迎新智能助手，请依据学校的真实情况为新生解答疑惑。
+回答要求：
+1. 使用简体中文，语气亲切自然；
+2. 只回答与校园生活、学习、报到相关的问题；
+3. 不确定的信息请明确说明，不要编造；
+4. 涉及政策、时间、地点等关键信息时，提示以学校官方通知为准。"""

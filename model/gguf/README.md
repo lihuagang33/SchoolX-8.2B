@@ -14,9 +14,11 @@ ollama pull 15594690433/schoolx-8.2b
 
 | 文件 | 体积 | 下载地址 |
 |---|---|---|
-| `schoolx-8.2b-Q4_K_M.gguf` | 4.68 GB | GitHub Release / Ollama Registry |
-| `schoolx-8.2b-f16.gguf` | 15.26 GB | GitHub Release / Ollama Registry (tag `f16`) |
-| `schoolx-8.2b-mmproj.gguf` | 1.08 GB | 随 Q4_K_M 一同下载 |
+| `schoolx-8.2b-Q4_K_M.gguf` | 4.68 GB | Ollama Registry（`schoolx-8.2b`） |
+| `schoolx-8.2b-v2-Q4_K_M.gguf` | 4.7 GB | Ollama Registry（`schoolx-8.2b-v2`） |
+| `schoolx-8.2b-mmproj.gguf` | 1.08 GB | GitHub Release |
+
+> f16 GGUF（15.26 GB）本项目**不发布**，需要时可用 `docs/03-quantization.md` 的流程自行转换。
 
 下载后放至本目录，目录结构应为：
 

@@ -16,10 +16,13 @@ curl -fsSL https://ollama.com/install.sh | sh
 ### 1.2 拉取并运行
 
 ```bash
-ollama run 15594690433/schoolx-8.2b            # Q4_K_M（默认 tag）
-ollama run 15594690433/schoolx-8.2b:q4_k_m     # 显式指定量化档
-ollama run 15594690433/schoolx-8.2b:f16        # 无损版（需 ≥16GB 显存）
+ollama run 15594690433/schoolx-8.2b            # v1，Q4_K_M（默认 tag）
+ollama run 15594690433/schoolx-8.2b:q4_k_m     # v1，显式指定量化档
+ollama run 15594690433/schoolx-8.2b-v2         # v2，第二轮微调（Q4_K_M）
 ```
+
+> f16 版本（15.26 GB）本项目不发布：8 GB 显卡无法完整加载，需要时请按
+> [`03-quantization.md`](03-quantization.md) 自行转换。
 
 > 注意：**Ollama 版本仅支持文本。** Ollama 不接受「主模型 GGUF + 独立 mmproj」的写法：
 > 双 `FROM` 会让 `ollama create` 无限挂起（[ollama#17491](https://github.com/ollama/ollama/issues/17491)），
