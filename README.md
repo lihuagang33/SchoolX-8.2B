@@ -88,7 +88,11 @@
 ### Ollama（推荐）
 
 ```bash
+# 第一轮微调（主发布）
 ollama run 15594690433/schoolx-8.2b
+
+# 第二轮微调（增量微调后的版本）
+ollama run 15594690433/schoolx-8.2b-v2
 ```
 
 > 注意：**Ollama 版本为纯文本模型**。Ollama 不支持「主模型 GGUF + 独立 mmproj」的写法
@@ -276,7 +280,8 @@ SchoolX-8.2B/
 with LoRA (r=8, α=32) using **ms-swift** on Huawei Ascend NPU, then merged to 16-bit and quantized
 to GGUF (f16 / Q4_K_M) for offline inference on 8 GB consumer GPUs.
 
-- **Run with Ollama**: `ollama run 15594690433/schoolx-8.2b`
+- **Run with Ollama**: `ollama run 15594690433/schoolx-8.2b` (v1) /
+  `ollama run 15594690433/schoolx-8.2b-v2` (v2, second-round fine-tune)
 - **Vision**: use llama.cpp with `--mmproj` (Ollama does not support separate projectors)
 - **16-bit weights**: 9-part split archive on Releases, reassemble with `tools/reassemble.sh`
 - **Data**: 3 sample universities are released for demonstration; the full 11,466-sample
