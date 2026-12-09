@@ -1,0 +1,409 @@
+{
+  "ifeval": {
+    "metrics": {
+      "pass_rate": 0.9210526315789473,
+      "passed": 70,
+      "total": 76,
+      "n_samples": 50,
+      "per_instruction": {
+        "punctuation:no_comma": {
+          "pass": 0,
+          "fail": 6,
+          "rate": 0.0
+        },
+        "detectable_format:number_highlighted_sections": {
+          "pass": 1,
+          "fail": 2,
+          "rate": 0.3333333333333333
+        },
+        "length_constraints:number_words": {
+          "pass": 5,
+          "fail": 3,
+          "rate": 0.625
+        },
+        "detectable_content:number_placeholders": {
+          "pass": 0,
+          "fail": 1,
+          "rate": 0.0
+        },
+        "combination:repeat_prompt": {
+          "pass": 0,
+          "fail": 3,
+          "rate": 0.0
+        },
+        "detectable_format:title": {
+          "pass": 0,
+          "fail": 2,
+          "rate": 0.0
+        },
+        "change_case:english_lowercase": {
+          "pass": 0,
+          "fail": 5,
+          "rate": 0.0
+        },
+        "detectable_format:number_bullet_lists": {
+          "pass": 0,
+          "fail": 1,
+          "rate": 0.0
+        },
+        "change_case:english_capital": {
+          "pass": 0,
+          "fail": 3,
+          "rate": 0.0
+        },
+        "detectable_format:multiple_sections": {
+          "pass": 0,
+          "fail": 3,
+          "rate": 0.0
+        },
+        "change_case:capital_word_frequency": {
+          "pass": 0,
+          "fail": 2,
+          "rate": 0.0
+        },
+        "startend:quotation": {
+          "pass": 0,
+          "fail": 3,
+          "rate": 0.0
+        },
+        "keywords:existence": {
+          "pass": 0,
+          "fail": 3,
+          "rate": 0.0
+        },
+        "detectable_format:json_format": {
+          "pass": 0,
+          "fail": 5,
+          "rate": 0.0
+        },
+        "length_constraints:number_paragraphs": {
+          "pass": 0,
+          "fail": 3,
+          "rate": 0.0
+        },
+        "combination:two_responses": {
+          "pass": 0,
+          "fail": 3,
+          "rate": 0.0
+        },
+        "language:response_language": {
+          "pass": 0,
+          "fail": 2,
+          "rate": 0.0
+        },
+        "keywords:letter_frequency": {
+          "pass": 0,
+          "fail": 4,
+          "rate": 0.0
+        },
+        "startend:end_checker": {
+          "pass": 0,
+          "fail": 4,
+          "rate": 0.0
+        },
+        "keywords:forbidden_words": {
+          "pass": 0,
+          "fail": 4,
+          "rate": 0.0
+        },
+        "keywords:frequency": {
+          "pass": 0,
+          "fail": 5,
+          "rate": 0.0
+        },
+        "length_constraints:number_sentences": {
+          "pass": 0,
+          "fail": 1,
+          "rate": 0.0
+        },
+        "detectable_content:postscript": {
+          "pass": 0,
+          "fail": 2,
+          "rate": 0.0
+        }
+      }
+    },
+    "elapsed_s": 1171.8669908046722
+  },
+  "infobench": {
+    "metrics": {
+      "avg_score": 0.4639325629192189,
+      "std_score": 0.2702482208979683,
+      "n": 50,
+      "easy_avg": 0.4639325629192189,
+      "hard_avg": 0
+    },
+    "per_sample_scores": [
+      0.09302325581395349,
+      0.34090909090909094,
+      0.5263157894736842,
+      0.7142857142857143,
+      0.0,
+      0.375,
+      0.7,
+      0.23529411764705882,
+      0.13333333333333333,
+      0.3412698412698413,
+      0.0,
+      0.8888888888888888,
+      0.30739795918367346,
+      0.5,
+      0.6176470588235294,
+      0.5,
+      0.5555555555555556,
+      0.7,
+      0.75,
+      0.8529411764705883,
+      0.65,
+      0.6428571428571428,
+      0.7,
+      0.44805194805194803,
+      0.0,
+      0.06097560975609756,
+      0.6376518218623481,
+      0.71875,
+      0.5,
+      0.7666666666666666,
+      0.8333333333333333,
+      0.8,
+      0.4701298701298701,
+      0.2857142857142857,
+      0.6875,
+      0.3287841191066998,
+      0.0,
+      0.0,
+      0.5833333333333334,
+      0.3388157894736842,
+      0.6538461538461539,
+      0.5,
+      0.7777777777777778,
+      0.6666666666666666,
+      0.08333333333333333,
+      0.625,
+      0.1,
+      0.5805785123966942,
+      0.0,
+      0.625
+    ],
+    "elapsed_s": 603.6243968009949
+  },
+  "followbench": {
+    "error": "429 Client Error: Too Many Requests for url: https://hf-mirror.com/api/datasets/YuxinJiang/FollowBench/tree/03a0578946afb379ee8c0fa8061c9c65daa0f93a?recursive=True&expand=False (Request ID: Root=1-6b1946a9-11d41fa85c71fe9f0a36ccbe;35987f26-d3dd-4ccc-aabb-5f8868324693)\n\nWe had to rate limit you, you hit the quota of 10000 api requests per 5 minutes period. Enable \"Higher Hub rate limits\" in your organization's Network Security settings (https://huggingface.co/organizations/ci-org/settings/network-security) to get higher limits. See https://huggingface.co/docs/hub/rate-limits"
+  },
+  "cmmmu": {
+    "metrics": {
+      "accuracy": 0.44,
+      "correct": 22,
+      "total": 50,
+      "n_text_only": 900,
+      "per_subfield": {
+        "['图像编辑', '色彩调整']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['近代建筑', '骑楼']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['服饰设计']": {
+          "acc": 2.0,
+          "correct": 2,
+          "total": 1
+        },
+        "['基础ps', '艺术设计', '图像处理']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['文本编辑', '钢笔工具']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['图像处理', '影像处理']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['平面设计', '建筑学基础']": {
+          "acc": 2.0,
+          "correct": 2,
+          "total": 1
+        },
+        "['PhotoShop操作', 'PhotoShop设计', '裁切工具']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['PhotoShop操作', 'PhotoShop设计']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['Flash动画设计', 'Flash动画制作']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['艺术鉴赏', '波普作品', '艺术理论']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['图像编辑', '蒙版使用']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['岳阳楼', '屋顶式样', '建筑设计']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['天坛祈年殿', '屋顶', '建筑设计']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['乐谱', '歌曲旋律']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['乐器']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['乐理知识']": {
+          "acc": 1.0,
+          "correct": 2,
+          "total": 2
+        },
+        "['艺术史']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['音乐赏析', '音乐理论', '乐器鉴赏']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['乐曲创作', '音乐鉴赏']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 1
+        },
+        "['音乐理论', '乐理知识']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['旋律发展手法']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['艺术史', '宋杂剧']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['乐理知识', '音乐识谱']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['唐代乐器', '乐器分类']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['音乐学理论', '越南宫廷音乐']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['音乐学理论', '小节线']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['现代二胡艺术', '中国近代音乐家']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['管弦乐队编制', '乐理知识']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['乐谱', '旋律']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['音乐赏析', '乐器鉴赏']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['戏剧艺术']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 2
+        },
+        "['工艺品', '豪放派', '苏轼']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['元曲作家']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['美学理论']": {
+          "acc": 1.0,
+          "correct": 1,
+          "total": 0
+        },
+        "['古代历史', '历史文物']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['绘画艺术']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['国画', '历史故事人物画', '工笔人物画']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['中国话剧', '现实主义']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['彩绘']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        },
+        "['工笔画', '妇女劳动场面']": {
+          "acc": 0.0,
+          "correct": 0,
+          "total": 1
+        }
+      }
+    },
+    "elapsed_s": 12.570263147354126
+  }
+}

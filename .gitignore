@@ -1,0 +1,38 @@
+# 大文件
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.tar.gz
+*.zip
+
+# Benchmark 数据 (1.2GB+)
+benchmarks/hf_cache/
+benchmarks/cmmmu/*.parquet
+benchmarks/followbench_*.json
+
+# 训练输出
+output/qwen3-4b-lora-r*/
+output/qwen3-4b-merged/
+output/dataset_info.json
+output/sft_*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 日志 *.log
+train_*.log
+training_manager.log
+eval_results/*.log
