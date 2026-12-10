@@ -1,5 +1,6 @@
 # 大文件
 *.safetensors
+!SchoolX1.1-flash/adapters/**/*.safetensors
 *.bin
 *.pt
 *.pth

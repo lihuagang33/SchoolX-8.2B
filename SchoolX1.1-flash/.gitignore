@@ -12,6 +12,7 @@ output/
 data/pdfs/          # 原始 PDF 不公开
 data/sft_*.json     # 完整 SFT 数据不公开
 *.safetensors       # 模型权重
+!adapters/**/*.safetensors
 *.bin               # PyTorch 权重
 *.gguf              # GGUF 量化模型
 *.om                # 昇腾离线模型
