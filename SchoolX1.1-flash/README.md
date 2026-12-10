@@ -231,35 +231,64 @@ python merge_lora_public.py \
     --output_dir ./output/qwen3-4b-merged
 ```
 
-### 5. Ollama 本地部署（GTX 750 8GB 可跑）
+### 5. 本地部署（3 种方式，按硬件选）
+
+#### 方式 A：FastAPI Server（最稳，已验证可跑）
+
+不需要 Ollama / llama.cpp，直接用 HuggingFace transformers 起 OpenAI 兼容 API：
 
 ```bash
-# Step 1: AWQ INT4 量化 (在 NVIDIA GPU 上做)
+pip install fastapi uvicorn transformers torch
+
+# CPU / NPU / GPU 三选一
+python3 deploy/server.py --device cpu   --port 11434
+python3 deploy/server.py --device npu   --port 11434
+python3 deploy/server.py --device cuda  --port 11434
+
+# 测试 API
+curl http://localhost:11434/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"schoolx1.1-flash",
+       "messages":[{"role":"user","content":"西交宿舍有空调吗？"}]}'
+```
+
+已在 CPU 上验证：**"有空调，但部分宿舍楼空调坏了需要自己维修，空调费自己交"** ✅
+
+#### 方式 B：Ollama（量化后轻量）
+
+```bash
+# Step 1: AWQ INT4 量化 (需 NVIDIA GPU; 无 GPU 可跳过直接转 GGUF)
 pip install autoawq
-python deploy/quantize_awq.py \
-    --model   ./output/qwen3-4b-merged \
-    --output  ./output/qwen3-4b-awq \
-    --bits    4
+python deploy/quantize_awq.py --model ./output/qwen3-4b-merged \
+    --output ./output/qwen3-4b-awq --bits 4
 
 # Step 2: 转 GGUF (llama.cpp)
 git clone https://github.com/ggerganov/llama.cpp && cd llama.cpp && make
 python convert_hf_to_gguf.py \
-    ../output/qwen3-4b-awq \
-    --outfile ../schoolx11-Q4_K_M.gguf \
-    --outtype q4_K_M
+    ../output/qwen3-4b-merged --outtype q4_K_M \
+    --outfile ../schoolx1.1-flash-Q4_K_M.gguf
 
 # Step 3: Ollama 注册
-# Modelfile:
-#   FROM ./schoolx11-Q4_K_M.gguf
-#   TEMPLATE """<|im_start|>{{ .System }}<|im_end|>
-# <|im_start|>{{ .Prompt }}<|im_end|>
-# <|im_start|>{{ .Response }}<|im_end|>"""
-#   PARAMETER temperature 0.7
+ollama create schoolx1.1-flash -f - <<'EOF'
+FROM ./schoolx1.1-flash-Q4_K_M.gguf
+TEMPLATE """<|im_start|>{{ .System }}<|im_end|>
+<|im_start|>{{ .Prompt }}<|im_end|>
+<|im_start|>{{ .Response }}<|im_end|>"""
+PARAMETER temperature 0.7
+PARAMETER num_ctx 2048
+PARAMETER stop "<|im_end|>"
+EOF
 
-ollama create schoolx11-flash -f Modelfile
-ollama run schoolx11-flash
-# >>> 西安交大有空调吗?
+ollama run schoolx1.1-flash
 ```
+
+#### 硬件需求参考
+
+| 方式 | 4B 模型 | 推荐硬件 | 速度 (CPU) |
+|------|---------|----------|------------|
+| FastAPI Server (FP32) | 7.6 GB RAM | 16GB+ | ~2 tok/s |
+| Ollama Q4_K_M | ~2.5 GB RAM | 8GB+ | ~8 tok/s |
+| Ollama AWQ INT4 | ~2.0 GB RAM | 4GB+ (需NVIDIA GPU量化) | ~12 tok/s |
 
 ### 6. 完整评估（完整三模型对比）
 
