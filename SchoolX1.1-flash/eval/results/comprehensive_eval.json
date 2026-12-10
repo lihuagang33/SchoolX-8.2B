@@ -1,0 +1,78 @@
+{
+  "base": {
+    "model_path": "models/Qwen3-4B-Instruct-2507",
+    "model_size_gb": 7.507315177470446,
+    "perplexity": {
+      "avg_loss": 4.750314915778907,
+      "perplexity": 115.62068957413997,
+      "n_samples": 500,
+      "n_tokens": 68256,
+      "loss_std": 0.6527545712449886
+    },
+    "token_accuracy": {
+      "token_accuracy": 28.854314002828858,
+      "n_tokens": 5656,
+      "n_samples": 50
+    },
+    "generation": {
+      "tokens_per_sec_mean": 5.254870897695835,
+      "tokens_per_sec_std": 0.041801124420159846,
+      "gen_length_mean": 128.0,
+      "n_samples": 10,
+      "rouge_1_f1": 0.0,
+      "rouge_2_f1": 0.0,
+      "rouge_l_f1": 0.0
+    }
+  },
+  "lora": {
+    "base_model_path": "models/Qwen3-4B-Instruct-2507",
+    "lora_adapter_path": "output/qwen3-4b-lora",
+    "adapter_size_mb": 6213.4771728515625,
+    "perplexity": {
+      "avg_loss": 3.4030930656665546,
+      "perplexity": 30.05692445847761,
+      "n_samples": 500,
+      "n_tokens": 68256,
+      "loss_std": 0.533599529075649
+    },
+    "token_accuracy": {
+      "token_accuracy": 40.293493635077795,
+      "n_tokens": 5656,
+      "n_samples": 50
+    },
+    "generation": {
+      "tokens_per_sec_mean": 2.914649903843535,
+      "tokens_per_sec_std": 0.04430528115361901,
+      "gen_length_mean": 77.2,
+      "n_samples": 10,
+      "rouge_1_f1": 0.0,
+      "rouge_2_f1": 0.0,
+      "rouge_l_f1": 0.0
+    }
+  },
+  "merged": {
+    "model_path": "output/qwen3-4b-merged",
+    "model_size_gb": 7.507295195013285,
+    "perplexity": {
+      "avg_loss": 3.42249054702735,
+      "perplexity": 30.64564447387412,
+      "n_samples": 500,
+      "n_tokens": 68256,
+      "loss_std": 0.4404737063021731
+    },
+    "token_accuracy": {
+      "token_accuracy": 38.808345120226306,
+      "n_tokens": 5656,
+      "n_samples": 50
+    },
+    "generation": {
+      "tokens_per_sec_mean": 5.015359523258157,
+      "tokens_per_sec_std": 0.09725554542787022,
+      "gen_length_mean": 69.4,
+      "n_samples": 10,
+      "rouge_1_f1": 0.0,
+      "rouge_2_f1": 0.0,
+      "rouge_l_f1": 0.0
+    }
+  }
+}

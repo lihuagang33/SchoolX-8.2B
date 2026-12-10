@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# 模型 & 数据 (大文件, 不推 GitHub)
+models/
+output/
+data/pdfs/          # 原始 PDF 不公开
+data/sft_*.json     # 完整 SFT 数据不公开
+*.safetensors       # 模型权重
+*.bin               # PyTorch 权重
+*.gguf              # GGUF 量化模型
+*.om                # 昇腾离线模型
+
+# 缓存
+.hf/
+.modelscope/
+.cache/
+.pip-cache/
+.tmp/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 训练日志 / 监控
+*.log
+*.pid
+*.out
+nohup.out
+
+# venv
+venv/
+.venv/
+env/
+
+# LoRA checkpoints (太多)
+output/*/checkpoint-*/
